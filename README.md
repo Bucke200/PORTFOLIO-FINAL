@@ -1,150 +1,29 @@
-# 🌟 Srinjay Panja - Developer Portfolio
+# Srinjay Panja · Portfolio
 
-A modern, interactive 3D portfolio website showcasing full-stack development skills with stunning animations and professional design.
+A Next.js portfolio with TypeScript, locally served Inter and Newsreader fonts, Lucide icons and CSS animations. Moving the mouse anywhere on the page leaves a short trail of inverted squares. The trail fades at rest and clears on scroll. The Engineer and Researcher buttons switch the introduction with mouse, touch or keyboard. Edit the role summaries in `components/intro.tsx`. Headings decode on each return to view, other section entrances play once, and scroll position drives the progress bar, timeline and About photo. The site respects reduced motion and keeps section content readable without JavaScript.
 
-![Portfolio Preview](https://img.shields.io/badge/Status-Live-brightgreen) ![Next.js](https://img.shields.io/badge/Next.js-15.2.4-black) ![React](https://img.shields.io/badge/React-19-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![Three.js](https://img.shields.io/badge/Three.js-Latest-orange)
+## Local development
 
-## 🚀 Live Demo
+Use Node.js 22 and pnpm 10. Run `pnpm install --frozen-lockfile` and `pnpm dev`. Open [localhost:3000](http://localhost:3000).
 
-**[View Live Portfolio →](https://portfolio-final-nine-sigma.vercel.app/)**
+- `pnpm lint` checks Biome rules and TypeScript.
+- `pnpm build` and `pnpm start` build and serve the production version.
+- `pnpm security-test` checks headers, form validation and rate limiting on a fresh local server. It uses six invalid submissions, which consume the local limit for 15 minutes. Set TEST_URL to use a different port.
 
-## ✨ Features
+## Editing
 
-### 🎨 **Interactive 3D Experience**
-- Dynamic 3D shapes that transform based on scroll position
-- Adaptive particle system (50-300 particles based on device capability)
-- Smooth animations with reduced motion support
-- Professional dark theme with glassmorphism effects
+Update the profile, project data and experience in `app/page.tsx`. Replace `public/Srinjay_Panja_Resume.pdf` to update the download. The header avatar is `public/gengar.jpeg` and the intro portrait is `public/about.webp`. The About section uses `public/cafe.webp`. The chart summarizes attack AUC from the [DP-SGD manuscript](https://github.com/Bucke200/DP-SGD/blob/main/PAPER.md).
 
-### 🛡️ **Security First**
-- Comprehensive input validation and sanitization
-- Rate limiting (5 requests per 15 minutes)
-- Security headers (CSP, XSS protection, clickjacking prevention)
-- **Security Score: 9.4/10**
+Stock photography from Unsplash is served locally as WebP.
 
-### 📱 **Modern UI/UX**
-- Responsive design for all devices
-- Smooth scroll-triggered animations
-- Modern animated buttons with hover effects
-- Functional contact form with Gmail SMTP
+- [workspace.webp](https://images.unsplash.com/photo-1497215728101-856f4ea42174)
+- [seatsync.webp](https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3)
+- [hisaab.webp](https://images.unsplash.com/photo-1528605248644-14dd04022da1)
+- [phishnet.webp](https://images.unsplash.com/photo-1550751827-4bd374c3f58b)
+- [swarantara.webp](https://images.unsplash.com/photo-1516280440614-37939bbacd81)
 
-## �️ Tech Stack
+## Contact
 
-- **Next.js 15** - React framework with App Router
-- **React 19** - UI library with latest features
-- **TypeScript** - Type-safe development
-- **Three.js & React Three Fiber** - 3D graphics
-- **Tailwind CSS** - Utility-first styling
-- **Framer Motion** - Smooth animations
-- **Radix UI** - Accessible components
+By default the site links directly to email. To show the contact form, supply SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM and EMAIL_TO for both build and server runtime. For local development, use a git-ignored .env.local file and restart the dev server.
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+
-- Gmail account with app password
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Bucke200/PORTFOLIO-FINAL.git
-   cd PORTFOLIO-FINAL
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env.local
-   ```
-   
-   Fill in your Gmail SMTP credentials in `.env.local`
-
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open [http://localhost:3000](http://localhost:3000)**
-
-## � Project Structure
-
-```
-├── app/                    # Next.js app directory
-│   ├── api/contact/       # Contact form API
-│   └── page.tsx           # Main page
-├── components/
-│   ├── sections/          # Page sections
-│   ├── ui/               # Reusable components
-│   └── scene.tsx         # 3D scene
-├── lib/                  # Utilities
-├── public/               # Static assets
-└── middleware.ts         # Security middleware
-```
-
-## 🔧 Available Scripts
-
-```bash
-npm run dev              # Start development server
-npm run build            # Build for production
-npm run start            # Start production server
-npm run security-test    # Run security tests
-npm run security-audit   # Check vulnerabilities
-```
-
-## 🛡️ Security Features
-
-- Input validation and sanitization
-- Rate limiting protection
-- Security headers (CSP, XSS protection)
-- Secure error handling
-- CORS configuration
-
-## 📊 Performance
-
-### Adaptive Particle System
-- **Desktop**: 300 particles
-- **Mobile**: 150 particles
-- **Reduced Motion**: 50 particles
-
-### Optimizations
-- Code splitting and lazy loading
-- Optimized 3D rendering
-- Responsive design
-- 60fps animations
-
-## � Deployment
-
-### Vercel (Recommended)
-1. Connect GitHub repository to Vercel
-2. Add environment variables
-3. Deploy automatically
-
-## 👨‍💻 About
-
-**Srinjay Panja** - Full Stack Developer
-
-- 💼 LinkedIn: [linkedin.com/in/srinjaypanja](https://www.linkedin.com/in/srinjaypanja)
-- 🐙 GitHub: [github.com/Bucke200](https://github.com/Bucke200)
-- 📧 Email: srinjaypanja200@gmail.com
-
-### Skills Showcased
-- Full-stack development (MERN, Spring, Django)
-- 3D graphics and animations
-- Security best practices
-- Performance optimization
-- Modern React patterns
-
-## 📄 License
-
-MIT License - see LICENSE file for details.
-
----
-
-⭐ **Star this repository if you found it helpful!**
-
-**Built with ❤️ by Srinjay Panja**
+The API uses Nodemailer. Middleware limits contact requests to five per 15 minutes per IP, in memory per running instance. Use a trusted proxy that sets X-Forwarded-For. Multiple instances need a shared limiter for a global quota.

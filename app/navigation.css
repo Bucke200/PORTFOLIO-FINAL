@@ -1,0 +1,242 @@
+.menu-title,
+.menu-arrow {
+  display: none;
+}
+
+@media (max-width: 930px) {
+  .bar:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: #16171112;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bar:has(.toggle[aria-expanded="true"]):before {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .toggle {
+    position: relative;
+    z-index: 3;
+    border-radius: 50%;
+  }
+  .toggle[aria-expanded="true"] {
+    color: var(--ink);
+  }
+  .toggle:focus-visible {
+    outline-offset: 0;
+  }
+  .bars {
+    position: relative;
+    width: 19px;
+    height: 16px;
+  }
+  .bars i {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    height: 1.6px;
+    width: 100%;
+    background: currentColor;
+    border-radius: 2px;
+    transform-origin: center;
+  }
+  .bars i:first-child {
+    translate: 0 -6px;
+  }
+  .bars i:last-child {
+    translate: 0 6px;
+  }
+  .toggle[aria-expanded="true"] i:first-child {
+    translate: 0 0;
+    rotate: 45deg;
+  }
+  .toggle[aria-expanded="true"] i:nth-child(2) {
+    scale: 0 1;
+    opacity: 0;
+  }
+  .toggle[aria-expanded="true"] i:last-child {
+    translate: 0 0;
+    rotate: -45deg;
+  }
+  /* The first 44px square at the top right coincides with the toggle hit area. */
+  nav {
+    top: calc(50% - 22px);
+    right: -10px;
+    left: auto;
+    z-index: 2;
+    width: min(208px, calc(100vw - 24px));
+    transform: none;
+    max-height: calc(100dvh - var(--header) / 2);
+    overflow-y: auto;
+    display: grid;
+    gap: 0;
+    padding: 0 16px 6px;
+    border: 1px solid #25261f30;
+    background: var(--paper);
+    color: var(--ink);
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: inset(0 0 calc(100% - 44px) calc(100% - 44px) round 22px);
+    opacity: 0;
+    border-radius: 10px;
+  }
+  nav.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    clip-path: inset(0 round 10px);
+  }
+  .menu-title,
+  .menu-arrow {
+    display: block;
+  }
+  .menu-title {
+    color: var(--muted);
+    font-weight: 550;
+    line-height: 44px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+  nav a {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+    letter-spacing: -0.025em;
+    padding: 8px 0;
+    font-weight: 480;
+    border-top: 1px solid #25261f1c;
+  }
+  nav a:after {
+    display: none;
+  }
+  nav a[aria-current],
+  nav a:hover,
+  nav a:focus-visible {
+    color: var(--accent);
+  }
+  nav a:focus-visible {
+    outline-color: var(--accent);
+    outline-offset: -1px;
+  }
+  .menu-arrow {
+    margin-left: auto;
+    width: 15px;
+    height: 15px;
+    opacity: 0.65;
+  }
+  nav a:nth-of-type(1) {
+    --start: 90ms;
+  }
+  nav a:nth-of-type(2) {
+    --start: 120ms;
+  }
+  nav a:nth-of-type(3) {
+    --start: 150ms;
+  }
+  nav a:nth-of-type(4) {
+    --start: 180ms;
+  }
+}
+@media (max-width: 930px) and (prefers-reduced-motion: no-preference) {
+  .bar:before {
+    transition: opacity 0.27s ease;
+  }
+  nav {
+    transition:
+      clip-path 0.32s cubic-bezier(0.55, 0, 0.28, 1),
+      opacity 0.12s 0.2s,
+      visibility 0s 0.32s;
+  }
+  nav.open {
+    transition:
+      clip-path 0.48s var(--ease),
+      opacity 0.12s,
+      visibility 0s;
+  }
+  .bars i {
+    transition:
+      translate 0.18s 0.14s,
+      rotate 0.2s,
+      scale 0.14s 0.14s,
+      opacity 0.14s 0.14s;
+  }
+  .toggle[aria-expanded="true"] i {
+    transition:
+      translate 0.16s,
+      rotate 0.22s 0.14s,
+      scale 0.14s,
+      opacity 0.14s;
+  }
+  .toggle {
+    transition: color 0.16s 0.13s;
+  }
+  .toggle[aria-expanded="true"] {
+    transition-delay: 0s;
+  }
+}
+
+/* Render a short cipher over each original character. All glyphs keep their own advance width. */
+.glyph {
+  position: relative;
+}
+.glyph i {
+  display: none;
+}
+@keyframes resolve-letter {
+  from {
+    -webkit-text-fill-color: transparent;
+  }
+  to {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@keyframes scramble {
+  0% {
+    content: attr(data-first);
+    opacity: 0.42;
+  }
+  32% {
+    content: attr(data-last);
+    opacity: 0.72;
+  }
+  66% {
+    content: attr(data-first);
+    opacity: 0.88;
+  }
+  100% {
+    content: "";
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  h1 em {
+    --start: 100ms;
+  }
+  .study h3 {
+    --start: 110ms;
+  }
+  :is(h1, .decoding, nav.open, nav a:hover, nav a:focus-visible) .glyph {
+    animation: resolve-letter 210ms calc(var(--step) + var(--start, 0ms)) steps(1, end) backwards;
+  }
+  :is(h1, .decoding, nav.open, nav a:hover, nav a:focus-visible) .glyph i {
+    display: contents;
+  }
+  .glyph i:before {
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    font: inherit;
+    font-size: 0.69em;
+    font-style: normal;
+    -webkit-text-fill-color: currentColor;
+    letter-spacing: normal;
+    content: "";
+    animation: scramble 210ms calc(var(--step) + var(--start, 0ms)) steps(1, end) backwards;
+  }
+}

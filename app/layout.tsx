@@ -1,25 +1,30 @@
-import type React from "react"
-import "@/app/globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--sans",
+});
+const serif = localFont({
+  src: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
+  weight: "200 800",
+  style: "italic",
+  variable: "--serif",
+});
+import "./globals.css";
+import "./motion.css";
+import "./navigation.css";
 
-export const metadata = {
-  title: "Srinjay Panja",
-  description: "Srinjay Panja's portfolio - Full Stack Developer specializing in MERN stack, Java, Python, ML/AI, and competitive programming. Open source contributor and mentor.",
-  generator: 'v0.dev'
-}
+export const metadata: Metadata = {
+  title: "Srinjay Panja — Software Engineer",
+  description:
+    "Bengaluru-based software engineer working on real-time systems, machine learning and privacy. Explore SeatSync, Hisaab, PhishNet and my DP-SGD research.",
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
-          {children}
-        </ThemeProvider>
-      </body>
+    <html className={`${sans.variable} ${serif.variable}`} lang="en">
+      <body>{children}</body>
     </html>
-  )
+  );
 }

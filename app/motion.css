@@ -1,0 +1,302 @@
+.hero-photo {
+  position: relative;
+}
+.portrait-layers,
+.ink,
+.ink:after {
+  position: absolute;
+  inset: 0;
+}
+.portrait-layers {
+  user-select: none;
+}
+.ink {
+  pointer-events: none;
+  opacity: 0;
+  isolation: isolate;
+  background: white;
+  filter: contrast(1.08);
+}
+.ink img {
+  filter: grayscale(1) brightness(1.07);
+}
+.ink:after {
+  content: "";
+  background: radial-gradient(circle, #151515 0 14%, #888 35%, white 66%) 0 0 / 3px 3px;
+  mix-blend-mode: soft-light;
+  opacity: 0.73;
+  transform: scale(1.5) rotate(35deg);
+}
+.hero-photo[data-research="true"] .ink {
+  opacity: 1;
+}
+.roles {
+  margin: 0;
+  border: 0;
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 4px;
+  border-radius: 40px;
+  background: var(--paper);
+  box-shadow: 0 4px 20px #17160d29;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  font-weight: 550;
+}
+.roles button {
+  width: 100px;
+  min-height: 36px;
+  justify-content: center;
+  letter-spacing: inherit;
+  border-radius: 22px;
+  z-index: 1;
+}
+.roles button[aria-pressed="true"] {
+  color: white;
+}
+.roles:before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 100px;
+  background: var(--accent);
+  border-radius: 22px;
+}
+[data-research="true"] .roles:before {
+  translate: 100% 0;
+}
+.intro-bio {
+  display: grid;
+}
+.intro-bio p {
+  grid-area: 1 / 1;
+}
+.intro-bio p[aria-hidden="true"] {
+  visibility: hidden;
+}
+.intro-copy h1 > span {
+  display: block;
+}
+.progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+nav a {
+  position: relative;
+}
+nav a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  transform: scaleX(0);
+  background: var(--accent);
+  transform-origin: left;
+}
+nav a[aria-current]:after {
+  transform: none;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 30px;
+}
+.timeline:before,
+.timeline:after {
+  position: absolute;
+  content: "";
+  left: 4px;
+  top: 10px;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+.timeline:after {
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--filled, 0));
+}
+.job {
+  position: relative;
+}
+.job:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  position: absolute;
+  left: -29px;
+  top: 9px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--paper);
+  z-index: 1;
+}
+.job + .job:before {
+  top: 38px;
+}
+@media (min-width: 701px) and (max-width: 800px) {
+  .intro-copy .links {
+    font-size: 14px;
+    gap: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .roles {
+    bottom: 9px;
+    font-size: 12px;
+    padding: 3px;
+  }
+  .roles:before {
+    inset: 3px auto 3px 3px;
+  }
+  .roles button,
+  .roles:before {
+    width: 90px;
+  }
+  .intro-copy .links {
+    gap: 18px;
+  }
+  .timeline {
+    padding-left: 22px;
+  }
+  .job:before {
+    left: -21px;
+    top: 7px;
+  }
+  .job + .job:before {
+    top: 36px;
+  }
+}
+@media (max-width: 415px) {
+  .intro-copy .links {
+    font-size: 13px;
+    gap: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .intro-copy .links {
+    font-size: 12px;
+    gap: 11px;
+  }
+  .intro-copy .line {
+    gap: 4px;
+  }
+}
+@media (scripting: none) {
+  .roles,
+  .progress,
+  .timeline:after {
+    display: none;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.09) translateY(-3%);
+  }
+  to {
+    transform: scale(1.09) translateY(3%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roles:before {
+    transition: translate 0.45s var(--ease);
+  }
+  .roles button {
+    transition: color 0.3s;
+  }
+  .ink {
+    transition: opacity 0.45s var(--ease);
+  }
+  .portrait-layers {
+    animation: settle 1.25s var(--ease);
+  }
+  nav a:after {
+    transition: transform 0.4s var(--ease);
+  }
+  main section {
+    position: relative;
+    border-color: transparent;
+  }
+  main section:not(#intro):before,
+  main section:last-child:after {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+    content: "";
+    transform-origin: left;
+  }
+  main section:last-child:after {
+    top: auto;
+    bottom: -1px;
+  }
+  main section.arrived:before {
+    animation: trace 1s var(--ease);
+  }
+  .arrived .profile,
+  .project.arrived .thumbnail {
+    animation: wipe 0.9s var(--ease) backwards;
+  }
+
+  figure.arrived .track div {
+    animation: trace 0.85s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  }
+  .jump,
+  .email svg {
+    transition:
+      translate 0.25s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  @supports (animation-timeline: view()) {
+    .profile img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+main h1,
+main h2,
+.study h3 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.type-pixel {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  backdrop-filter: grayscale(1) contrast(2.75) invert(1);
+  background: #24251f12;
+}
+.type-pixel.departing {
+  animation: pixel-out 150ms 100ms ease-in forwards;
+}
+@keyframes pixel-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-pixel {
+    display: none;
+  }
+}

@@ -1,54 +1,28 @@
-import { NextResponse, type NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from "next/server";
 
-// --- Rate Limiting Store ---
-// Using a Map to store request timestamps for each IP address.
-const requestTimestamps = new Map<string, number[]>()
-const RATE_LIMIT_COUNT = 5 // Max requests per window
-const RATE_LIMIT_WINDOW = 15 * 60 * 1000 // 15 minutes in milliseconds
+const requests = new Map<string, number[]>();
+const windowMs = 15 * 60 * 1000;
+let lastCleanup = 0;
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
-  const response = NextResponse.next()
-  const ip = request.ip ?? request.headers.get('x-forwarded-for') ?? '127.0.0.1'
+  if (request.method !== "POST") return NextResponse.next();
 
-  // --- Test Support ---
-  // Allow test script to reset rate limit state
-  if (request.headers.get('x-test-reset-rate-limit') === 'true') {
-    requestTimestamps.delete(ip)
-  }
-  // Allow test script to bypass rate limit for non-rate-limit tests
-  const bypassRateLimit = request.headers.get('x-test-bypass-rate-limit') === 'true';
-
-
-  // --- Rate Limiting for the Contact API ---
-  if (pathname.startsWith('/api/contact') && !bypassRateLimit) {
-    const now = Date.now()
-
-    const timestamps = requestTimestamps.get(ip) ?? []
-
-    // Filter out timestamps that are older than the time window
-    const recentTimestamps = timestamps.filter(ts => now - ts < RATE_LIMIT_WINDOW)
-
-    if (recentTimestamps.length >= RATE_LIMIT_COUNT) {
-      return new NextResponse('Too Many Requests', { status: 429 })
+  // The hosting proxy should set x-forwarded-for to the client address.
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  const now = Date.now();
+  if (now - lastCleanup >= windowMs) {
+    for (const [key, times] of requests) {
+      if (times[times.length - 1] <= now - windowMs) requests.delete(key);
     }
-
-    // Add the new timestamp and update the map
-    recentTimestamps.push(now)
-    requestTimestamps.set(ip, recentTimestamps)
+    lastCleanup = now;
   }
-
-  return response
+  const recent = (requests.get(ip) ?? []).filter((time) => time > now - windowMs);
+  if (recent.length >= 5) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+  recent.push(now);
+  requests.set(ip, recent);
+  return NextResponse.next();
 }
 
-export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    '/((?!_next/static|_next/image|favicon.ico).*)',
-  ],
-}
+export const config = { matcher: "/api/contact" };
